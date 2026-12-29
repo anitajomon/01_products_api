@@ -72,7 +72,6 @@ unit_price, category_id, date_created)
 VALUES ('LENOVO-LAPTOP-1003', 'Lenovo ThinkPad E14', 'Lenovo ThinkPad E14 AMD Ryzen 5',
 'assets/images/products/laptops/lenovo-laptop-1003.png',1,100,45.00,1, NOW());
 
----------------------------------------------------------------------------------------------------
 
 INSERT INTO product (title, name, description, image_url, active, units_in_stock,
 unit_price, category_id, date_created)
@@ -92,13 +91,11 @@ INSERT INTO product (title, name, description, image_url, active, units_in_stock
 VALUES ('POCO C65', 'POCO C65', 'POCO C65 (Pastel Green 4GB RAM 128GB Storage)',
 'assets/images/products/mobiles/poco-mobile-1003.png',1,100,49,2, NOW());
 
-------------------------------------------------------------------------------------------------------------
 
 INSERT INTO product (title, name, description, image_url, active, units_in_stock,
 unit_price, category_id, date_created)
 VALUES ('Mens Cotton Shirt', 'Mens Cotton Shirt', 'Amazon Brand - Symbol Mens Cotton Shirt','assets/images/products/clothes/shirt-1000.png',1,100,5,3, NOW());
 
----------------------------------------------------------------------------------------------------------------
 
 
 

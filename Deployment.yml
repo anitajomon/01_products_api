@@ -1,34 +1,43 @@
----
 apiVersion: apps/v1
 kind: Deployment
 metadata:
- name: productsapideployment
+  name: products-api
 spec:
- replicas: 1
- selector:
-   matchLabels:
-     app: products
- template:
-  metadata:
-   name: products
-   labels:
-     app: products
-  spec:
-    containers:
-    - name: productscontainer
-      image: vinodses/products
-      ports:
-      - containerPort: 8080
+  replicas: 1
+  selector:
+    matchLabels:
+      app: products-api
+  template:
+    metadata:
+      labels:
+        app: products-api
+    spec:
+      containers:
+      - name: products-api
+        image: products-api:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8080
+        env:
+        - name: DB_URL
+          value: jdbc:mysql://mysql:3306/vinodses_ecomm
+        - name: DB_USERNAME
+          value: productsuser
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mysql-secret
+              key: DB_PASSWORD
 ---
 apiVersion: v1
 kind: Service
 metadata:
- name: productssvc
+  name: products-api
 spec:
-  type: LoadBalancer
+  type: NodePort
   selector:
-   app: products
+    app: products-api
   ports:
-   - port: 80
-     targetPort: 8080
-...
+  - port: 80
+    targetPort: 8080
+    nodePort: 30791
