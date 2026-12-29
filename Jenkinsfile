@@ -1,37 +1,32 @@
 pipeline {
     agent any
-    
-    tools{
-        maven "Maven-3.9.9"
-    }    
 
     stages {
-        stage('Git Clone') {
+        stage('Maven Build') {
             steps {
-               git branch: 'main', url: 'https://github.com/anitajomon/01_products_api.git'
+                sh 'mvn clean package -DskipTests'
             }
         }
-        stage('Maven Build'){
-            steps{
-             sh 'mvn clean package'
+
+        stage('Docker Image') {
+            steps {
+                sh 'docker build -t anitajomon/products_api:latest .'
             }
         }
-        stage('Docker Image'){
-            steps{
-             sh 'docker build -t anitajomon/products_api .'
+
+        stage('Docker Image Push') {
+            steps {
+                withCredentials([string(credentialsId: 'docker_pwd', variable: 'docker_pwd')]) {
+                    sh 'echo "$docker_pwd" | docker login -u anitajomon --password-stdin'
+                    sh 'docker push anitajomon/products_api:latest'
+                }
             }
         }
-        stage('Docker Image push'){
-            steps
-            withCredentials([string(credentialsId: 'docker_pwd', variable: 'docker_pwd')]) {
-                   sh 'docker login -u suffixscope -p ${docker_pwd}'
-                   sh 'docker push anitajomon/products_api'
-            }
+
+        stage('K8s Deployment') {
+            steps {
+                sh 'kubectl apply -f Deployment.yml'
             }
         }
-        stage('k8s deployment'){
-            steps{
-             sh 'kubectl apply -f Deployment.yml'
-            }
-        }        
     }
+}
