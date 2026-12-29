@@ -18,14 +18,14 @@ pipeline {
         }
         stage('Docker Image'){
             steps{
-             sh 'docker build -t suffixscope/products_api .'
+             sh 'docker build -t anitajomon/products_api .'
             }
         }
         stage('Docker Image push'){
             steps
             withCredentials([string(credentialsId: 'docker_pwd', variable: 'docker_pwd')]) {
                    sh 'docker login -u suffixscope -p ${docker_pwd}'
-                   sh 'docker push suffixscope/products_api'
+                   sh 'docker push anitajomon/products_api'
             }
             }
         }
